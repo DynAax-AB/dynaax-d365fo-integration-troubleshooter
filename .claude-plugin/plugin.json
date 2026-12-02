@@ -1,0 +1,10 @@
+{
+  "name": "d365fo-integration-troubleshooter",
+  "description": "An AI skill that diagnoses failing or slow Dynamics 365 Finance and Supply Chain Management integrations from supplied errors, logs and setup: OData, custom services, Data management (DMF), recurring integrations, dual-write, virtual entities, business events and Power Automate.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Nurlin Aberra"
+  },
+  "license": "MIT",
+  "keywords": ["dynamics-365", "finance-and-operations", "d365fo", "integration", "odata", "dual-write", "troubleshooting"]
+}

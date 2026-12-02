@@ -1,0 +1,14 @@
+{
+  "name": "d365fo-integration-troubleshooter",
+  "description": "Free AI troubleshooting for Dynamics 365 F&O integrations.",
+  "owner": {
+    "name": "Nurlin Aberra"
+  },
+  "plugins": [
+    {
+      "name": "d365fo-integration-troubleshooter",
+      "source": "./",
+      "description": "Finds the failing hop in an F&O integration, quotes the real error, and lists read-only checks before any fix."
+    }
+  ]
+}

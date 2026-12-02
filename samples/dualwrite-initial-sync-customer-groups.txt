@@ -1,0 +1,27 @@
+SYNTHETIC SAMPLE: made-up dual-write status for testing. Not captured from a real system.
+
+Scenario: Contoso links F&O and Dataverse with dual-write. Legal entities
+USMF and USRT are linked. Customers from USMF sync fine. Last week USRT was
+added to the dual-write legal entities with "Skip initial writes for newly
+added legal entities" ticked, because a consultant said it would be faster.
+Today the team ran initial sync again on the Customers V3 (accounts) map.
+The map shows "Not running".
+
+Dual-write page > Customers V3 (accounts) > Initial sync details (top 5 errors shown)
+
+Leg: From Finance and Operations Customers V3 to Dataverse Account, Legal entity: USRT
+Status: Error. Exported records: 1,240. Inserted: 0. Errors: 1,240.
+Error 1: Couldn't resolve the guid for the field: msdyn_customergroupid.msdyn_groupid. The lookup wasn't found: 80.
+Error 2: Couldn't resolve the guid for the field: msdyn_customergroupid.msdyn_groupid. The lookup wasn't found: 80.
+Error 3: Couldn't resolve the guid for the field: msdyn_customergroupid.msdyn_groupid. The lookup wasn't found: 30.
+Error 4: Couldn't resolve the guid for the field: msdyn_customergroupid.msdyn_groupid. The lookup wasn't found: 10.
+Error 5: Couldn't resolve the guid for the field: msdyn_customergroupid.msdyn_groupid. The lookup wasn't found: 80.
+
+Leg for legal entity USMF: Status: Completed. 3,912 records, 0 errors.
+
+Other maps:
+- Customer groups (msdyn_customergroups): Running. Started in June for USMF only.
+
+Notes from the CRM admin:
+- Customer groups 10, 30 and 80 are in Dataverse, I can see them.
+- Is this the 500,000 row limit for initial sync?

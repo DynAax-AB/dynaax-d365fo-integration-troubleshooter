@@ -1,0 +1,28 @@
+SYNTHETIC SAMPLE: made-up request and response for testing. Not captured from a real system.
+
+Scenario: A Power Automate flow creates sales order headers through the
+Fin & Ops Apps connector. It worked in UAT. In PROD every run fails.
+
+Flow action:  Create record
+Instance:     contoso-prod.operations.dynamics.com
+Entity:       SalesOrderHeadersV2
+
+Request body (shortened):
+{
+  "dataAreaId": "usmf",
+  "OrderingCustomerAccountNumber": "US-027",
+  "CurrencyCode": "USD",
+  "RequestedShippingDate": "2026-11-20T00:00:00Z"
+}
+
+Response:
+Status: 403 Forbidden
+{
+  "Message": "User is not authorized for this operation.",
+  "ExceptionType": "Microsoft.Dynamics.Platform.Integration.Services.OData.Security.ODataSecurityException"
+}
+
+Notes from the consultant:
+- The flow's connection in PROD uses service principal "ar-prod-flows".
+- In UAT the same flow uses a named user connection.
+- The app registration secret was renewed last week.

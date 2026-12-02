@@ -1,0 +1,30 @@
+SYNTHETIC SAMPLE: made-up middleware log for testing. Not captured from a real system.
+
+Scenario: A nightly job in Contoso's middleware updates the sales price on
+released products in USMF from a pricing system. It used to finish in 40
+minutes. Since the catalogue grew to about 18,000 products, most runs fail.
+
+Setup:
+- Identity: service principal "contoso-pricing-sync", mapped to an F&O
+  integration user. Same app used by nothing else.
+- Each product is one PATCH to /data/ReleasedProductsV2(ItemNumber='...',dataAreaId='usmf')
+- 40 parallel workers. Retry policy: 3 retries, fixed 2 seconds apart.
+- Runs at 01:00. The master planning (MRP) batch job also starts at 01:00.
+- F&O version 10.0.44.
+
+--- middleware log, Tuesday ---
+01:00:00.004 INFO  PriceSync  Run started, 18,212 products, 40 workers
+01:06:41.517 WARN  PriceSync  Worker 17 PATCH ReleasedProductsV2(ItemNumber='T0101',dataAreaId='usmf') -> 429 Too Many Requests
+01:06:41.517 WARN  PriceSync    Retry-After: 30
+01:06:41.518 WARN  PriceSync    Body: {"Message":"This request could not be processed at this time due to system experiencing high resource utilization."}
+01:06:43.520 WARN  PriceSync  Worker 17 retry 1 -> 429 Too Many Requests (Retry-After: 45)
+01:06:45.522 WARN  PriceSync  Worker 17 retry 2 -> 429 Too Many Requests (Retry-After: 75)
+01:06:47.524 WARN  PriceSync  Worker 17 retry 3 -> 429 Too Many Requests (Retry-After: 120)
+01:06:47.525 ERROR PriceSync  Worker 17 gave up on T0101
+... (same pattern on all 40 workers) ...
+01:58:12.902 ERROR PriceSync  Run finished: 6,904 updated, 11,308 failed
+
+Notes from the integration lead:
+- Someone suggested buying more user licences for the service account so
+  it gets a higher limit.
+- Could we ask Microsoft to raise the limit for our environment?

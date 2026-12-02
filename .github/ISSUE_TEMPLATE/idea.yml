@@ -1,0 +1,25 @@
+name: Idea for an integration pattern or error
+description: An integration failure you see often that the skill doesn't handle well yet.
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: failure
+    attributes:
+      label: What fails?
+      description: The pattern (OData, DMF, dual-write, business events...) and what people see, in a sentence or two.
+    validations:
+      required: true
+  - type: textarea
+    id: cause
+    attributes:
+      label: What is usually the cause?
+      description: And how you find it. Link to Microsoft Learn if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: A small made-up example
+      description: Error text or a log excerpt with made-up names. No secrets, tenant IDs or customer data.
+      render: text
